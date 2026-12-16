@@ -8,6 +8,7 @@ export const getSocket = () => {
   if (!socket) {
     socket = io("/", {
       path: "/socket.io",
+      transports: ["websocket"],
       autoConnect: true,
       auth: { token: localStorage.getItem("fr_token") || "" },
     });

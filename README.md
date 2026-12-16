@@ -87,9 +87,26 @@ This starts Vite on `http://localhost:5173` and proxies `/api`, `/uploads`, and
 http://localhost:5173
 ```
 
+## 4. Deploying to Vercel
+
+The root `vercel.json` configures two Vercel services:
+
+- `frontend` builds the Vite app and serves the client-side routes.
+- `backend` serves `/api/*`, `/uploads/*`, and `/socket.io/*`.
+
+Import the GitHub repository into Vercel and deploy from the repository root.
+Set `MONGO_URI` and `JWT_SECRET` in the Vercel project environment variables;
+`MATCH_RADIUS_KM` is optional and defaults to `25`.
+
+The current upload middleware writes to the local filesystem. Vercel function
+filesystems are not durable storage, so configure an object-storage provider
+before relying on uploaded donation photos in production. Socket.IO is configured
+to use WebSockets; its in-memory rooms do not share events across separate
+function instances.
+
 ---
 
-## 4. Demo walkthrough (matches the report's workflow, slide 9)
+## 5. Demo walkthrough (matches the report's workflow, slide 9)
 
 1. Log in as the **Host** (`host@foodrescue.com` / `host123`) → go to "Post surplus
    food" → detect location → fill in food details → post. It instantly matches and
@@ -113,7 +130,7 @@ marker moves in real time via Socket.io.
 
 ---
 
-## 5. Project structure
+## 6. Project structure
 
 ```
 food-rescue/
@@ -135,7 +152,7 @@ food-rescue/
         └── api/                # axios instance + socket.io client
 ```
 
-## 6. What's new in this pass (premium UI + extra features)
+## 7. What's new in this pass (premium UI + extra features)
 
 - **Design**: custom SVG logo (`components/Logo.jsx`), decorative
   low-opacity background patterns instead of stock photos
@@ -156,7 +173,7 @@ food-rescue/
   of NGOs' Available Food list. No setup needed — it starts
   automatically with the server.
 
-## 7. Common issues
+## 8. Common issues
 
 - **"MongoDB connection error"** → MongoDB isn't running locally, or your Atlas
   connection string / IP allowlist is wrong. Check `MONGO_URI` in `backend/.env`.

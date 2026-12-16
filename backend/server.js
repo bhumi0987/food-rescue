@@ -1,12 +1,12 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const path = require("path");
 const http = require("http");
 const { Server } = require("socket.io");
 
 const connectDB = require("./config/db");
 const initSocket = require("./socket");
+const uploadDir = require("./utils/uploadDirectory");
 const { setIO } = require("./utils/notify");
 const { startExpirySweep } = require("./utils/expireDonations");
 
@@ -21,7 +21,7 @@ connectDB();
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use("/uploads", express.static(uploadDir));
 
 app.get("/api/health", (req, res) => res.json({ status: "ok", service: "food-rescue-api" }));
 
